@@ -1,8 +1,8 @@
 CACHE MANIFEST
+# KAZANOVA shared title revision: 14.04
 # PS4Debug automatic launch after confirmed GoldHEN activation v1 
 
 CACHE:
-ps4debug-NG.bin
 ../img.jpg
 ../style.css
 goldhen_2.4b18.14.bin
