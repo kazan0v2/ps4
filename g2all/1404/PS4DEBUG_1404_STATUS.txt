@@ -1,0 +1,4 @@
+PS4Debug auto-start on Firmware 14.04 is intentionally disabled.
+The bundled PS4Debug-NG integration is for older routes/14.02 and is not
+verified for 14.04. Do not load that binary in this route. The upstream
+watcher monitors GoldHEN/ps4debug for an explicit 14.04 support declaration.
