@@ -1,0 +1,54 @@
+name: PS4 upstream sync monitor
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: ps4-upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  check-upstreams:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out KAZANOVA host
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check upstream repositories
+        id: sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/ps4_upstream_sync.py
+
+      - name: Open review pull request when sources change
+        if: steps.sync.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/ps4-upstream-sync
+          delete-branch: true
+          commit-message: "chore: refresh PS4 upstream source status"
+          title: "PS4 upstream update detected"
+          body: |
+            GitHub Actions detected new upstream commits or a PS4Debug release.
+
+            Review `UPSTREAM_SYNC_REPORT.md` and `.upstream-sync/state.json`.
+            The workflow does not silently replace the live host or merge new
+            exploit/payload code into production paths. Review and test changes
+            before merging this PR.
+          add-paths: |
+            .upstream-sync/**
+            UPSTREAM_SYNC_REPORT.md
