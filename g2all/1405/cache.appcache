@@ -1,0 +1,13 @@
+CACHE MANIFEST
+# rev 2026-12-26 unified
+
+index.html
+f.ttf
+goldhen.bin
+rpc_worker.js
+
+NETWORK:
+*
+
+FALLBACK:
+index.html index.html
