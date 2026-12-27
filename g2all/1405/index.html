@@ -2114,7 +2114,7 @@ function run(){
                       acAtt++;
                       if(acCanRetry){ try{ sessionStorage.setItem("x1408s_try",""+acAtt); }catch(e){ acCanRetry=false; } }
                       plog("X1408S-RETRY","attempt="+acAtt);
-                      if(acCanRetry && acAtt<5){ setTimeout(function(){ location.reload(); }, 600); }
+                      if(acCanRetry && acAtt<5){ setTimeout(function(){ location.replace(location.href); }, 0); }
                     }
                     ;
                     return;
@@ -2291,13 +2291,14 @@ body>*{visibility:hidden!important}
 <div id="kz-title">PS4 7.00 - 14.05 GoldHEN Host by KAZANOVA</div>
 <div id="kz-status">Loading GoldHEN... Please Wait</div>
 <script>
-window.addEventListener('load',function(){setTimeout(function(){var b=document.getElementById('b')||document.getElementById('run');if(b&&!b.disabled)b.click();},800);});
+window.addEventListener('load',function(){setTimeout(function(){var b=document.getElementById('b')||document.getElementById('run');if(b&&!b.disabled)b.click();},0);});
 setInterval(function(){var t='';['msg','status','state','log'].forEach(function(i){var e=document.getElementById(i);if(e&&e.textContent)t+=e.textContent+' ';});
 var st=document.getElementById('kz-status');
 if(/GoldHEN launched/i.test(t))st.textContent='GoldHEN Loaded Successfully ✔';
 else if(/fail|JS-ERR/i.test(t))st.textContent='GoldHEN Failed - Please Restart And Try Again';
 },1000);
 </script>
+<script id="kz-history">try{history.replaceState(null,null,"../../");}catch(e){}</script>
 </body>
 </html>
 

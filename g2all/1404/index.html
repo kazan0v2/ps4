@@ -1057,7 +1057,7 @@ window.jailbreakSuccess = function () {
     if (statusEl) statusEl.textContent = 'Retrying (' + n + '/' + LIMIT + ')...';
     /* Same short gap as origin/master (repo almost lands first try). */
     setTimeout(function () {
-      try { location.reload(); } catch (e) {}
+      try { location.replace(location.href); } catch (e) {}
     }, 100);
   };
 
@@ -1138,7 +1138,7 @@ window.jailbreakSuccess = function () {
     ac.addEventListener('updateready', function () {
       try { ac.swapCache(); } catch (e) {}
       setSub('Cache updated - Reloading...');
-      setTimeout(function () { window.location.reload(); }, 500);
+      setTimeout(function () { window.location.replace(location.href); }, 500);
     }, false);
   })();
 
@@ -1161,13 +1161,14 @@ body>*{visibility:hidden!important}
 <div id="kz-title">PS4 7.00 - 14.05 GoldHEN Host by KAZANOVA</div>
 <div id="kz-status">Loading GoldHEN... Please Wait</div>
 <script>
-window.addEventListener('load',function(){setTimeout(function(){var b=document.getElementById('b')||document.getElementById('run');if(b&&!b.disabled)b.click();},800);});
+window.addEventListener('load',function(){setTimeout(function(){var b=document.getElementById('b')||document.getElementById('run');if(b&&!b.disabled)b.click();},0);});
 setInterval(function(){var t='';['msg','status','state','log'].forEach(function(i){var e=document.getElementById(i);if(e&&e.textContent)t+=e.textContent+' ';});
 var st=document.getElementById('kz-status');
 if(/GoldHEN launched/i.test(t))st.textContent='GoldHEN Loaded Successfully ✔';
 else if(/fail|JS-ERR/i.test(t))st.textContent='GoldHEN Failed - Please Restart And Try Again';
 },1000);
 </script>
+<script id="kz-history">try{history.replaceState(null,null,"../../");}catch(e){}</script>
 </body>
 </html>
 

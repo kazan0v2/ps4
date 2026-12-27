@@ -371,9 +371,9 @@ let allDone = false,
       );
       setTimeout(() => {
         try {
-          location.reload();
+          location.replace(location.href);
         } catch (e) {}
-      }, 400);
+      }, 0);
       return true;
     };
     if (retryCount() > 0)
