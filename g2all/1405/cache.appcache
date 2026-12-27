@@ -1,9 +1,9 @@
 CACHE MANIFEST
-# rev 2026-12-27 cache-progress-fix2
+# rev 2026-12-27 cache-autostart
 
 index.html
 f.ttf
-../goldhen_2.4b19.2.bin
+goldhen.bin
 rpc_worker.js
 
 NETWORK:
