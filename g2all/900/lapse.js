@@ -1696,7 +1696,7 @@ export async function kexploit() {
     }
     
     if (localStorage.ExploitLoaded === "yes" && sessionStorage.ExploitLoaded != "yes") {
-        msgs.innerHTML = "GoldHEN is Already Loaded ...";
+        msgs.innerHTML = "الجولد هين مفعّل بالفعل...";
         if (typeof window.kzSetGoldhenActive === "function") window.kzSetGoldhenActive(true);
         return new Promise(() => {});
     }
@@ -1865,7 +1865,7 @@ window.kzRegisterDebugLauncher(function () {
 });
 
 function hostFail() {
-    msgs.innerHTML = "Failed to Load! Restart Your Console ...";
+    msgs.innerHTML = "فشل التفعيل! أعد تشغيل الجهاز...";
     msgs.style.color = "yellow";
 }
 
@@ -1873,7 +1873,7 @@ kexploit().then(() => {
     setTimeout(() => {
         try {
             runPayload("./goldhen_2.4b19.2.bin", function () {
-                msgs.innerHTML = "GoldHEN v2.4b18.14 Loaded ...";
+                msgs.innerHTML = "تم تفعيل الجولد هين بنجاح ✔";
                 if (typeof window.kzSetGoldhenActive === "function") window.kzSetGoldhenActive(true);
             }, function (err) {
                 hostFail();

@@ -1057,7 +1057,7 @@ window.jailbreakSuccess = function () {
     if (statusEl) statusEl.textContent = 'Retrying (' + n + '/' + LIMIT + ')...';
     /* Same short gap as origin/master (repo almost lands first try). */
     setTimeout(function () {
-      try { location.replace(location.href); } catch (e) {}
+      try { location.reload(); } catch (e) {}
     }, 100);
   };
 
@@ -1138,7 +1138,7 @@ window.jailbreakSuccess = function () {
     ac.addEventListener('updateready', function () {
       try { ac.swapCache(); } catch (e) {}
       setSub('Cache updated - Reloading...');
-      setTimeout(function () { window.location.replace(location.href); }, 500);
+      setTimeout(function () { window.location.reload(); }, 500);
     }, false);
   })();
 
@@ -1153,22 +1153,22 @@ window.jailbreakSuccess = function () {
 })();
 </script>
 <style id="kazanova-auto">
-body>*{visibility:hidden!important}
+#kz-cover{position:fixed;top:0;left:0;right:0;bottom:0;background:#24272b url('../../img.jpg') center/cover no-repeat;z-index:9000;pointer-events:none}
 #kz-title,#kz-status{visibility:visible!important;position:fixed;left:0;right:0;text-align:center;color:#fff;text-shadow:.1em .1em .2em #000;z-index:9999;font-family:Arial}
 #kz-title{top:20px;font-size:25px}
 #kz-status{top:45%;font-size:30px}
 </style>
+<div id="kz-cover"></div>
 <div id="kz-title">PS4 7.00 - 14.05 GoldHEN Host by KAZANOVA</div>
-<div id="kz-status">Loading GoldHEN... Please Wait</div>
+<div id="kz-status">جاري تحميل الجولد هين... استنى شوية</div>
 <script>
-window.addEventListener('load',function(){setTimeout(function(){var b=document.getElementById('b')||document.getElementById('run');if(b&&!b.disabled)b.click();},0);});
+window.addEventListener('load',function(){setTimeout(function(){var b=document.getElementById('b')||document.getElementById('run');if(b&&!b.disabled)b.click();},800);});
 setInterval(function(){var t='';['msg','status','state','log'].forEach(function(i){var e=document.getElementById(i);if(e&&e.textContent)t+=e.textContent+' ';});
 var st=document.getElementById('kz-status');
-if(/GoldHEN launched/i.test(t))st.textContent='GoldHEN Loaded Successfully ✔';
-else if(/fail|JS-ERR/i.test(t))st.textContent='GoldHEN Failed - Please Restart And Try Again';
+if(/GoldHEN launched/i.test(t))st.textContent='تم تفعيل الجولد هين بنجاح ✔';
+else if(/fail|JS-ERR/i.test(t))st.textContent='فشل تفعيل الجولد هين - أعد تشغيل الجهاز وحاول من جديد';
 },1000);
 </script>
-<script id="kz-history">try{history.replaceState(null,null,"../../");}catch(e){}</script>
 </body>
 </html>
 

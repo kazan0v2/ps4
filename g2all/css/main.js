@@ -64,7 +64,7 @@ async function doJb() {
     }
 
     if (fn.setuid.invoke(0) !== -1) {
-      msgs.innerHTML = "GoldHEN is Already Loaded ...";
+      msgs.innerHTML = "الجولد هين مفعّل بالفعل...";
       if (typeof window.kzSetGoldhenActive === "function") window.kzSetGoldhenActive(true);
       return;
     }
@@ -124,10 +124,10 @@ async function doJb() {
       if (typeof window.kzSetGoldhenActive === "function") window.kzSetGoldhenActive(true);
     }
 
-    msgs.innerHTML = "GoldHEN v2.4b18.14 Loaded ...";
+    msgs.innerHTML = "تم تفعيل الجولد هين بنجاح ✔";
     logger.info("===END===");
   } catch (e) {
-    msgs.innerHTML = "Failed to Load! Restart Your Console ...";
+    msgs.innerHTML = "فشل التفعيل! أعد تشغيل الجهاز...";
     msgs.style.color = "yellow";
   }
 }
