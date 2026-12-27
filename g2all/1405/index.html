@@ -2292,29 +2292,12 @@ body>*{visibility:hidden!important}
 <div id="kz-status">Loading GoldHEN... Please Wait</div>
 <script>
 window.addEventListener('load',function(){setTimeout(function(){var b=document.getElementById('b')||document.getElementById('run');if(b&&!b.disabled)b.click();},800);});
-(function(){
+setInterval(function(){var t='';['msg','status','state','log'].forEach(function(i){var e=document.getElementById(i);if(e&&e.textContent)t+=e.textContent+' ';});
 var st=document.getElementById('kz-status');
-function show(t){if(st)st.textContent=t;} function start(){setTimeout(function(){var b=document.getElementById('b')||document.getElementById('run');if(b&&!b.disabled)b.click();},500);}
-if(window.applicationCache){
- var ac=window.applicationCache;
- ac.addEventListener('checking',function(){show('Checking Cache...');},false);
- ac.addEventListener('downloading',function(){show('Caching Offline Files... 0%');},false);
- ac.addEventListener('progress',function(e){if(e&&e.total)show('Caching Offline Files... '+Math.round(e.loaded/e.total*100)+'%');},false);
- ac.addEventListener('cached',function(){show('Cache Installed 100% - Loading GoldHEN... Please Wait');start();},false);
- ac.addEventListener('updateready',function(){try{ac.swapCache();}catch(e){}show('Cache Updated 100% - Loading GoldHEN... Please Wait');start();},false);
- ac.addEventListener('noupdate',function(){show('Cache Ready 100% - Loading GoldHEN... Please Wait');start();},false);
- ac.addEventListener('error',function(){show('Cache Error - Check Internet Connection');},false);
- ac.addEventListener('obsolete',function(){show('Cache Obsolete - Reload While Online');},false);
-}
-setInterval(function(){
- var t='';
- ['msg','status','state','log'].forEach(function(i){var e=document.getElementById(i);if(e&&e.textContent)t+=e.textContent+' ';});
- if(/GoldHEN launched|success|loaded successfully|activated/i.test(t))show('GoldHEN Loaded Successfully ✔');
- else if(/fail|JS-ERR/i.test(t))show('GoldHEN Failed - Please Restart And Try Again');
+if(/success|done|loaded|activated|نجح/i.test(t))st.textContent='GoldHEN Loaded Successfully ✔';
+else if(/fail|JS-ERR/i.test(t))st.textContent='GoldHEN Failed - Please Restart And Try Again';
 },1000);
-})();
 </script>
-
 </body>
 </html>
 
