@@ -36,14 +36,14 @@ const params = new URLSearchParams(location.search);
 function hostOk() {
   var m = document.getElementById("msgs");
   if (m) {
-    m.innerHTML = "GoldHEN v2.4b18.14 Loaded ...";
+    m.innerHTML = "تم تفعيل الجولد هين بنجاح ✔";
   }
 }
 
 function hostFail() {
   var m = document.getElementById("msgs");
   if (m) {
-    m.innerHTML = "Failed to Load! Restart Your Console ...";
+    m.innerHTML = "فشل التفعيل! أعد تشغيل الجهاز...";
     m.style.color = "yellow";
   }
 }
@@ -51,7 +51,7 @@ function hostFail() {
 function hostAlready() {
   var m = document.getElementById("msgs");
   if (m) {
-    m.innerHTML = "GoldHEN is Already Loaded ...";
+    m.innerHTML = "الجولد هين مفعّل بالفعل...";
   }
 }
 

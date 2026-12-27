@@ -7,16 +7,18 @@
 <body>
 <script>
 history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);
-function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));window.msgs.innerHTML="Installing Offline Cache: " + Percent + "%";}
-function DisplayCacheProgress(){window.msgs.innerHTML="Cache Installed Successfully ✔";setTimeout(function(){window.msgs.innerHTML="Now Close And Re-Open Your Browser ...";},1500);}
+function DLProgress(e){Percent=(e.total?Math.round(e.loaded/e.total*100):0);window.msgs.innerHTML="جاري تثبيت الكاش: " + Percent + "%";}
+function DisplayCacheProgress(){window.msgs.innerHTML="تم تثبيت الكاش بنجاح ✔";setTimeout(function(){window.msgs.innerHTML="اقفل المتصفح وافتح من جديد";},1500);}
+window.applicationCache.onchecking=function(e){window.msgs.innerHTML="جاري فحص الكاش... 0%";};
+window.applicationCache.ondownloading=function(e){window.msgs.innerHTML="جاري تثبيت الكاش: 0%";};
 window.applicationCache.addEventListener("progress",DLProgress,false);
 window.applicationCache.oncached=function(e){DisplayCacheProgress();};
 window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
-window.applicationCache.onerror=function(e){window.msgs.innerHTML="Error Installing Cache! - Clear and Re-Open Your Browser ...";};
+window.applicationCache.onerror=function(e){window.msgs.innerHTML="خطأ في تثبيت الكاش! امسح بيانات المتصفح وافتح من جديد";};
 </script>
 <h1>PS4 7.00 - 14.05 GoldHEN Host by KAZANOVA</h1>
 <hr>
 <br>
-<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Starting Cache Installation...</h1>
+<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">جاري بدء تثبيت الكاش...</h1>
 </body>
 </html>

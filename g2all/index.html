@@ -208,12 +208,12 @@ var fwVersion = isPS4 ? match[1] : "Unknown";
 var fwNum = parseFloat(fwVersion);
 
 function onScriptError() {
-    msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
+    msgs.innerHTML = "المحتوى مش موجود! امسح بيانات المتصفح وثبّت الكاش من جديد";
 }
 
 if (!isPS4) {
     document.addEventListener("DOMContentLoaded", () => {
-        msgs.innerHTML = "Only for PS4 with supported Firmware 7.00 to 14.05";
+        msgs.innerHTML = "للبلايستيشن 4 بس بإصدار مدعوم من 7.00 لحد 14.05";
     });
 } else {
     if (window.applicationCache.status == '0') {
@@ -233,7 +233,7 @@ if (!isPS4) {
             window.location.replace("cache1405.html");
         } else {
             document.addEventListener("DOMContentLoaded", () => {
-                msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
+                msgs.innerHTML = 'إصدار غير مدعوم: <span style="color: red;">' + fwVersion + '</span>';
             });
         }
     } else {
@@ -320,6 +320,6 @@ if (!isPS4) {
 </div>
 <hr>
 <br>
-<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Loading GoldHEN... Please Wait</h1>
+<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">جاري تحميل الجولد هين... استنى شوية</h1>
 </body>
 </html>
