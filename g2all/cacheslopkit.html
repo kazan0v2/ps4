@@ -8,7 +8,7 @@
 <script>
 history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);
 function DLProgress(e){Percent=(e.total?Math.round(e.loaded/e.total*100):0);window.msgs.innerHTML="جاري تثبيت الكاش: " + Percent + "%";}
-function DisplayCacheProgress(){window.msgs.innerHTML="تم تثبيت الكاش بنجاح ✔";setTimeout(function(){window.msgs.innerHTML="اقفل المتصفح وافتح من جديد";},1500);}
+function DisplayCacheProgress(){window.msgs.innerHTML="تم تثبيت الكاش بنجاح ✔";setTimeout(function(){window.msgs.innerHTML="اقفل المتصفح وافتحه تاني";},1500);}
 window.applicationCache.onchecking=function(e){window.msgs.innerHTML="جاري فحص الكاش... 0%";};
 window.applicationCache.ondownloading=function(e){window.msgs.innerHTML="جاري تثبيت الكاش: 0%";};
 window.applicationCache.addEventListener("progress",DLProgress,false);

@@ -58,7 +58,7 @@ function hostAlready() {
 function hostRetry() {
   var m = document.getElementById("msgs");
   if (m) {
-    m.innerHTML = "Failed to Load! Reopen the Browser ...";
+    m.innerHTML = "فشل التحميل! اقفل المتصفح وافتحه تاني ...";
   }
 }
 

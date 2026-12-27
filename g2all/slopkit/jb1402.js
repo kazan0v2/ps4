@@ -47,7 +47,7 @@ function hostAlready() {
 }
 function hostRetry() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
-  if (m) m.innerHTML = "Failed to Load! Reopen the Browser ...";
+  if (m) m.innerHTML = "فشل التحميل! اقفل المتصفح وافتحه تاني ...";
 }
 
 /* The retry notice. Two things lead here: the chain throws, or it stalls
