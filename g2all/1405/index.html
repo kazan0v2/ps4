@@ -436,7 +436,7 @@ button:hover,.btn:hover{background:#0069d9!important}
         <div class="brand-name"><span class="lost-word">LOSTE</span><span class="game-word">GAME</span> <span>HOST</span></div>
         <div class="brand-sub">PS4 14.05 &nbsp;//&nbsp; GoldHEN v2.4b19.2</div>
       </div>
-      <div id="hdr-st" class="st">READY</div>
+      <div id="hdr-st" class="st">جاهز</div>
     </div>
 
     <div class="divider" aria-hidden="true"></div>
@@ -445,7 +445,7 @@ button:hover,.btn:hover{background:#0069d9!important}
     <div id="bar"><i id="fill"></i></div>
 
     <div class="btns" id="foot">
-      <button id="b" type="button" tabindex="1"><span class="label">JAILBREAK</span></button>
+      <button id="b" type="button" tabindex="1"><span class="label">تفعيل</span></button>
     </div>
 
     <div class="footer"><b>LOSTEGAME</b> &mdash; PS4 NEON HOST</div>
@@ -455,7 +455,7 @@ button:hover,.btn:hover{background:#0069d9!important}
 <script>
 var __PMAP={"X1408S-IFRAME":2,"X1408S-FONT":4,"X1408S-FACE2":6,"X1408S-S1":8,"X1408S-HIT":9,"X1408S-WARM":10,"X1408S-FREED":11,"X1408S-STR":12,"X1408S-ACC":13,"X1408S-VT":14,"X1408S-VTAB":15,"X1408S-SLOTS":16,"X1408S-CANDS":17,"X1408S-FOUND":18,"X1408S-BASE64":19,"X1408S-VER":20,"X1408S-PRE":21,"X1408S-CF":22,"X1408S-PTR":23,"X1408S-PATCH1":24,"X1408S-API":25,"X1408S-TEST":26,"X1408S-GOLDFETCH":30,"X1408S-DCE-OPEN":32,"X1408S-DCE-CREATE":33,"X1408S-DCE-DELETE":34,"X1408S-START":36,"X1408S-WENTER":38,"X1408S-G-T0":40,"X1408S-WORKER-SPAWNED":42,"X1408S-WORKER-PING":44,"X1408S-WORKER-INIT":46,"X1408S-MC-ENUM":48,"X1408S-SCANSOCK":50,"X1408S-SKIP":51,"X1408S-SCAN":52,"X1408S-WORKER-D":54,"X1408S-WORKER-WALK0":55,"X1408S-WORKER-WALK1":56,"X1408S-WORKER-SETUP":57,"X1408S-WORKER-ARW":58,"X1408S-R9":59,"X1408S-G5A":60,"X1408S-SCAN4":61,"X1408S-RIG":64,"X1408S-W1-READY":66,"X1408S-INIT":67,"X1408S-RIG-WALK":68,"X1408S-RIG-ARW":69,"X1408S-W2-READY":72,"X1408S-PSPAWN-DONE":78,"X1408S-MC-FOUND":82,"X1408S-PARKSREADY":86,"X1408S-PARKS":90,"X1408S-SETUP":93,"X1408S-WIN":96,"X1408S-CHAIN":97,"X1408S-DONE":100,"X1408S-RETRY":0,"X1408S-NOWIN":0};
 var __lastP=-1;
-function plog(tag, detail){ try{ var m=document.getElementById("msg"); var p=__PMAP[tag]; if(p===undefined) return; if(p===0){ __lastP=0; var f=document.getElementById("fill"); if(f) f.style.width="0%"; if(m && (tag==="X1408S-RETRY" || tag==="X1408S-NOWIN")){ m.textContent="Retry..."; m.style.display="block"; } return; } if(p<=__lastP) return; __lastP=p; var f=document.getElementById("fill"); if(f) f.style.width=p+"%"; if(p>=100 && m){ m.style.display="none"; } }catch(e){} }
+function plog(tag, detail){ try{ var m=document.getElementById("msg"); var p=__PMAP[tag]; if(p===undefined) return; if(p===0){ __lastP=0; var f=document.getElementById("fill"); if(f) f.style.width="0%"; if(m && (tag==="X1408S-RETRY" || tag==="X1408S-NOWIN")){ m.textContent="جاري إعادة المحاولة..."; m.style.display="block"; } return; } if(p<=__lastP) return; __lastP=p; var f=document.getElementById("fill"); if(f) f.style.width=p+"%"; if(p>=100 && m){ m.style.display="none"; } }catch(e){} }
 function hx(u8,off,n){ var s=""; for(var i=0;i<n&&off+i<u8.length;i++){ var b=u8[off+i]; s+=(b<16?"0":"")+b.toString(16); } return s; }
 var ctx=null, armed=false, pool=[], fam="", fired=0, mode=0, craftT=0n, craftCap=1;
 var srcView=null;
@@ -2189,8 +2189,8 @@ document.getElementById("b").onclick=__go;
       setSt("DONE", "ok");
       if (barEl) barEl.className = "ok";
       if (fillEl) fillEl.style.width = "100%";
-      if (goldBtn) goldBtn.textContent = "GOLDHEN // LOADED";
-      addLine("INSOMNIA  GoldHEN launched", "ok");
+      if (goldBtn) goldBtn.textContent = "تم تحميل الجولد هين";
+      addLine("تم إطلاق الجولد هين", "ok");
       return;
     }
     if (/ERR|FAIL|ABORT|MISS|NOMATCH|THREW|MISMATCH/i.test(tag + " " + s)) {
@@ -2257,7 +2257,7 @@ document.getElementById("b").onclick=__go;
   function note(message) {
     if (!log) return;
     var row = document.createElement("div");
-    row.textContent = "OFFLINE CACHE  " + message;
+    row.textContent = "الكاش: " + message;
     row.style.cssText = "color:#b9a0d8;font-size:10px;line-height:1.5;word-break:break-word";
     log.appendChild(row);
   }
@@ -2295,7 +2295,7 @@ document.getElementById("b").onclick=__go;
 window.addEventListener('load',function(){setTimeout(function(){var b=document.getElementById('b')||document.getElementById('run');if(b&&!b.disabled)b.click();},800);});
 setInterval(function(){var t='';['msg','status','state','log'].forEach(function(i){var e=document.getElementById(i);if(e&&e.textContent)t+=e.textContent+' ';});
 var st=document.getElementById('kz-status');
-if(/GoldHEN launched/i.test(t))st.textContent='تم تفعيل الجولد هين بنجاح ✔';
+if(/تم إطلاق الجولد هين/.test(t))st.textContent='تم تفعيل الجولد هين بنجاح ✔';
 else if(/fail|JS-ERR/i.test(t))st.textContent='فشل تفعيل الجولد هين - أعد تشغيل الجهاز وحاول من جديد';
 },1000);
 </script>

@@ -306,7 +306,7 @@ window.jailbreakSuccess = function () {
     <main class="main">
       <section class="hero card home-panel" id="homeCard">
         <div class="home-deco" aria-hidden="true">
-          <div class="home-title"><span class="wk">PS4</span> 9.00 - 14.04 Jailbreak</div>
+          <div class="home-title"><span class="wk">PS4</span> تفعيل 9.00 - 14.04</div>
           <div class="home-div">
             <i></i>
             <svg class="home-lock" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
@@ -319,17 +319,17 @@ window.jailbreakSuccess = function () {
           </div>
         </div>
         <div class="startrow">
-          <button id="run" type="button">Start</button>
+          <button id="run" type="button">ابدأ</button>
         </div>
-        <p id="sub" aria-live="polite">Press Start when ready</p>
+        <p id="sub" aria-live="polite">اضغط ابدأ لما تجهز</p>
       </section>
 
       <section class="card home-info" id="homeInfo" aria-label="Console info">
-        <p class="label">Console</p>
+        <p class="label">الجهاز</p>
         <div class="hi-row">
-          <div class="hi-chip"><span class="k">Model</span><b id="hiModel">-</b></div>
+          <div class="hi-chip"><span class="k">الموديل</span><b id="hiModel">-</b></div>
           <div class="hi-chip"><span class="k">FW</span><b id="hiFw">-</b></div>
-          <div class="hi-chip"><span class="k">Chain</span><b id="hiChain">-</b></div>
+          <div class="hi-chip"><span class="k">السلسلة</span><b id="hiChain">-</b></div>
         </div>
       </section>
     </main>
@@ -338,7 +338,7 @@ window.jailbreakSuccess = function () {
   <main id="loader" hidden>
     <section class="hero card center postjb-card home-panel">
       <div class="home-deco" aria-hidden="true">
-        <div class="home-title" id="titleMsg"><span class="wk">PS4</span> 9.00 - 14.04 Jailbreak</div>
+        <div class="home-title" id="titleMsg"><span class="wk">PS4</span> تفعيل 9.00 - 14.04</div>
         <div class="home-div">
           <i></i>
           <svg class="home-lock" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
@@ -350,31 +350,31 @@ window.jailbreakSuccess = function () {
           <i></i>
         </div>
       </div>
-      <p class="pill-run" id="status" aria-live="polite">Preparing...</p>
+      <p class="pill-run" id="status" aria-live="polite">جاري التجهيز...</p>
       <div id="runSteps" aria-label="Progress">
-        <span class="rstep" data-step="1">1. Preparing</span>
-        <span class="rstep" data-step="2">2. Jailbreaking</span>
-        <span class="rstep" data-step="3">3. Done</span>
+        <span class="rstep" data-step="1">١. التجهيز</span>
+        <span class="rstep" data-step="2">٢. التفعيل</span>
+        <span class="rstep" data-step="3">٣. خلص</span>
       </div>
       <p id="elapsedMsg">0s</p>
-      <p id="msg" aria-live="polite">DONE</p>
-      <div id="successMsg" aria-live="polite">Jailbroken</div>
+      <p id="msg" aria-live="polite">خلص</p>
+      <div id="successMsg" aria-live="polite">اتفعّل</div>
       <div id="kz-ps4debug-1404-note" role="status" aria-live="polite">
         تم تشغيل GoldHEN. التشغيل التلقائي لـ PS4Debug على Firmware 14.04 متوقف حاليًا لعدم توفر Payload موثوق ومعلن التوافق مع هذا الإصدار. لن يتم تحميل ملف 14.02 على 14.04.
       </div>
-      <div id="failMsg" aria-live="polite">Jailbreak failed - refresh the page and try again</div>
+      <div id="failMsg" aria-live="polite">فشل التفعيل - حدّث الصفحة وجرّب تاني</div>
     </section>
 
     <section class="card postjb-info" id="loaderInfo" aria-label="Payloads and console">
-      <p class="label">Payloads</p>
+      <p class="label">الحمولات</p>
       <div id="payloadList" class="hi-row">
-        <div id="plGoldhen" class="hi-chip off"><span class="k">GoldHEN</span><b id="plGoldhenTag">WAIT</b></div>
+        <div id="plGoldhen" class="hi-chip off"><span class="k">GoldHEN</span><b id="plGoldhenTag">استنى</b></div>
       </div>
-      <p class="label">Console</p>
+      <p class="label">الجهاز</p>
       <div class="hi-row postjb-meta">
-        <div class="hi-chip"><span class="k">Model</span><b id="ldModel">-</b></div>
+        <div class="hi-chip"><span class="k">الموديل</span><b id="ldModel">-</b></div>
         <div class="hi-chip"><span class="k">FW</span><b id="ldFw">-</b></div>
-        <div class="hi-chip"><span class="k">Chain</span><b id="ldChain">-</b></div>
+        <div class="hi-chip"><span class="k">السلسلة</span><b id="ldChain">-</b></div>
       </div>
     </section>
   </main>
@@ -511,7 +511,7 @@ window.jailbreakSuccess = function () {
       elapsedStart = 0;
       if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = 0; }
       startElapsed();
-      if (statusEl) statusEl.textContent = 'Please wait...';
+      if (statusEl) statusEl.textContent = 'استنى شوية...';
       setRunStep(2);
     } catch (e) {}
   };
@@ -930,10 +930,10 @@ window.jailbreakSuccess = function () {
   }
   function applyRetryStyle() {
     if (!wasStarted()) return;
-    b.textContent = 'Auto Retry';
+    b.textContent = 'إعادة محاولة تلقائية';
     b.className = 'retry';
     var sub = document.getElementById('sub');
-    if (sub) sub.textContent = 'Press Auto Retry when ready';
+    if (sub) sub.textContent = 'Press إعادة محاولة تلقائية when ready';
     detectInfo();
   }
   window.__fbShowRetry = function () { applyRetryStyle(); };
@@ -998,7 +998,7 @@ window.jailbreakSuccess = function () {
         document.body.className = 'fail';
         showLoader();
         setPayloadTag('FAIL', 'off');
-        if (msgEl) { msgEl.textContent = 'FAILED'; msgEl.className = 'bad'; }
+        if (msgEl) { msgEl.textContent = 'فشل'; msgEl.className = 'bad'; }
         if (failMsgEl) failMsgEl.style.display = 'block';
         clearAuto();
         detectInfo();
@@ -1019,7 +1019,7 @@ window.jailbreakSuccess = function () {
       document.body.className = 'fail';
       showLoader();
       setPayloadTag('FAIL', 'off');
-      if (msgEl) { msgEl.textContent = 'FAILED'; msgEl.className = 'bad'; }
+      if (msgEl) { msgEl.textContent = 'فشل'; msgEl.className = 'bad'; }
       if (failMsgEl) failMsgEl.style.display = 'block';
       clearAuto();
       detectInfo();
@@ -1028,7 +1028,7 @@ window.jailbreakSuccess = function () {
   }
 
   b.onclick = function () {
-    try { if (sessionStorage.getItem('fb_jb_done') === '1') { var s=document.getElementById('sub'); if (s) s.textContent='Already jailbroken this session. Close browser to retry.'; return; } } catch (e) {}
+    try { if (sessionStorage.getItem('fb_jb_done') === '1') { var s=document.getElementById('sub'); if (s) s.textContent='اتفعّل في الجلسة دي. اقفل المتصفح وافتحه تاني للمحاولة.'; return; } } catch (e) {}
 
     if (b.disabled) return;
     try { sessionStorage.setItem(COUNT, '0'); } catch (e) {}
@@ -1054,7 +1054,7 @@ window.jailbreakSuccess = function () {
       return;
     }
     /* Only log the final give-up - intermediate auto-retries clutter Recent. */
-    if (statusEl) statusEl.textContent = 'Retrying (' + n + '/' + LIMIT + ')...';
+    if (statusEl) statusEl.textContent = 'جاري إعادة المحاولة (' + n + '/' + LIMIT + ')...';
     /* Same short gap as origin/master (repo almost lands first try). */
     setTimeout(function () {
       try { location.reload(); } catch (e) {}
@@ -1106,7 +1106,7 @@ window.jailbreakSuccess = function () {
         stopElapsed();
         showLoader();
         setPayloadTag('FAIL', 'off');
-        if (msgEl) { msgEl.textContent = 'FAILED'; msgEl.className = 'bad'; }
+        if (msgEl) { msgEl.textContent = 'فشل'; msgEl.className = 'bad'; }
         if (failMsgEl) failMsgEl.style.display = 'block';
         clearAuto();
         detectInfo();
@@ -1129,15 +1129,15 @@ window.jailbreakSuccess = function () {
       var el = document.getElementById('sub');
       if (el) el.textContent = t;
     }
-    ac.addEventListener('downloading', function () { setSub('Caching offline files...'); }, false);
+    ac.addEventListener('downloading', function () { setSub('جاري تثبيت الكاش...'); }, false);
     ac.addEventListener('progress', function (e) {
-      if (e && e.total) setSub('Caching ' + Math.round(e.loaded / e.total * 100) + '%...');
+      if (e && e.total) setSub('جاري تثبيت الكاش: ' + Math.round(e.loaded / e.total * 100) + '%...');
     }, false);
-    ac.addEventListener('cached', function () { setSub('Cached offline - Press Start when ready'); }, false);
-    ac.addEventListener('noupdate', function () { setSub('Offline cache ready - Press Start'); }, false);
+    ac.addEventListener('cached', function () { setSub('الكاش جاهز - اضغط ابدأ لما تجهز'); }, false);
+    ac.addEventListener('noupdate', function () { setSub('الكاش جاهز - اضغط ابدأ'); }, false);
     ac.addEventListener('updateready', function () {
       try { ac.swapCache(); } catch (e) {}
-      setSub('Cache updated - Reloading...');
+      setSub('الكاش اتحدّث - جاري إعادة التحميل...');
       setTimeout(function () { window.location.reload(); }, 500);
     }, false);
   })();
@@ -1145,7 +1145,7 @@ window.jailbreakSuccess = function () {
   if (alreadyDone()) {
     b.disabled = true;
     var subDone = document.getElementById('sub');
-    if (subDone) subDone.textContent = 'Already jailbroken this session.';
+    if (subDone) subDone.textContent = 'اتفعّل في الجلسة دي.';
   } else if (wasStarted() && document.body.className.indexOf('done') < 0) {
     applyRetryStyle();
     setTimeout(function () { startOnce(); }, 250);
@@ -1165,7 +1165,7 @@ window.jailbreakSuccess = function () {
 window.addEventListener('load',function(){setTimeout(function(){var b=document.getElementById('b')||document.getElementById('run');if(b&&!b.disabled)b.click();},800);});
 setInterval(function(){var t='';['msg','status','state','log'].forEach(function(i){var e=document.getElementById(i);if(e&&e.textContent)t+=e.textContent+' ';});
 var st=document.getElementById('kz-status');
-if(/GoldHEN launched/i.test(t))st.textContent='تم تفعيل الجولد هين بنجاح ✔';
+if(/تم إطلاق الجولد هين/.test(t))st.textContent='تم تفعيل الجولد هين بنجاح ✔';
 else if(/fail|JS-ERR/i.test(t))st.textContent='فشل تفعيل الجولد هين - أعد تشغيل الجهاز وحاول من جديد';
 },1000);
 </script>
