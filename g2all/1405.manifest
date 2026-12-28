@@ -1,0 +1,20 @@
+CACHE MANIFEST
+# rev 2026-12-28 arabic3
+
+CACHE:
+../img.jpg
+../style.css
+1405/f.ttf
+1405/index.html
+1405/rpc_worker.js
+cache1405.html
+goldhen_2.4b19.2.bin
+index.html
+
+./
+../index.html
+1405/
+1405/cache.appcache
+
+NETWORK:
+*

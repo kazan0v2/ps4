@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PS4 7.00 - 14.05 GoldHEN Host by KAZANOVA</title>
+<style>
+html,body{background:#081a42;color:white;font-family:Arial,sans-serif;text-align:center;margin:0;padding:0}main{max-width:740px;margin:45px auto;padding:30px 18px}h1{font-size:32px}p{line-height:1.65}button{font-size:23px;background:#1275dc;color:#fff;border:0;border-radius:12px;padding:20px 35px;cursor:pointer}button:disabled{opacity:.45}#msgs{margin:26px auto;min-height:45px;font-weight:bold;font-size:20px;white-space:pre-wrap}.warning{background:#3b2612;border:1px solid #efb55b;padding:16px;border-radius:12px}.small{font-size:14px;color:#b8ccff}a{color:#baddff}
+</style></head><body><main>
+<h1>KAZANOVA — PS4Debug-NG</h1>
+<p>إصدار 9.00 / مشغّل تجريبي</p>
+<div class="warning">للتجربة بس على الجهاز رقم 2 من غير ما تكون لعبة مفتوحة. بيجرّب الجولد هين الأول وبعده أداة التصحيح. لسه ما اتأكدش على جهاز حقيقي، وما تستخدموش على أجهزة الزباين قبل التجربة.</div>
+<p><b>مهم — لازم إعادة تشغيل كاملة:</b> أعد تشغيل الجهاز بالكامل قبل التجربة دي، وما تستخدمهاش بعد ما الجولد هين يكون مفعّل بالفعل.</p>
+<button id="launch" type="button">ابدأ تجربة أداة التصحيح</button>
+<div id="msgs" role="status" aria-live="polite">جاهز. لسه ما اتشغّلش حاجة.</div>
+<p id="kzmsg"></p>
+<p class="small"><a href="index.html">ارجع للهوست العادي</a> • خدمة أداة التصحيح المفروض ترد على المنفذ 744 لو نجحت.</p>
+</main>
+<script>
+(function(){
+ var b=document.getElementById('launch'),m=document.getElementById('msgs');
+ function say(t){m.textContent=t;}
+ b.onclick=function(){
+   if(!/PlayStation 4[ \/]9\.00/i.test(navigator.userAgent)){say('خطأ: التجربة دي لإصدار 9.00 بس.');return;}
+   b.disabled=true;say('جاري فحص ملف أداة التصحيح...');
+   var req=new XMLHttpRequest(); req.open('GET','ps4debug-ng.bin',true);req.responseType='arraybuffer';
+   req.onload=function(){
+    if(req.status!==200||!req.response||req.response.byteLength<1000000){say('خطأ: ملف أداة التصحيح ناقص أو مش سليم.');b.disabled=false;return;}
+    say('لقينا الملف. جاري بدء التفعيل...');
+    var script=document.createElement('script');script.type='module';script.src='900/alert.js';
+    script.onerror=function(){say('خطأ: ما قدرناش نحمّل ملفات التفعيل.');b.disabled=false;};document.head.appendChild(script);
+   };
+   req.onerror=function(){say('خطأ: ما قدرناش نحمّل ملف أداة التصحيح.');b.disabled=false;};req.send();
+ };
+})();
+</script></body></html>

@@ -1,0 +1,13 @@
+CACHE MANIFEST
+# rev 2026-12-27 arabic2
+# PS4Debug automatic launch after confirmed GoldHEN activation v1 
+
+CACHE: 
+../img.jpg
+../style.css
+goldhen_2.4b19.2.bin
+index.html
+505\exploit.js
+
+NETWORK: 
+* 
