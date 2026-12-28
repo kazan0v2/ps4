@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# rev 2026-12-27 arabic2
+# rev 2026-12-28 arabic3
 
 CACHE:
 ../img.jpg
@@ -10,6 +10,11 @@ CACHE:
 cache1405.html
 goldhen_2.4b19.2.bin
 index.html
+
+./
+../index.html
+1405/
+1405/cache.appcache
 
 NETWORK:
 *
