@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>PS4 7.00 - 14.05 GoldHEN Host by KAZANOVA</title>
+<title>PS4 7.00 - 14.04 GoldHEN Host by KAZANOVA</title>
 <style>
 /* ===== UI: base & layout (options rail width: 23rem; keep .wrap padding-right, .ver-pill right and #footer right in sync) ===== */
 *{margin:0;padding:0;-webkit-box-sizing:border-box;box-sizing:border-box}
@@ -296,9 +296,9 @@ window.jailbreakSuccess = function () {
   try { document.body.className = 'done'; } catch (e2) {}
 };
 </script>
-<script>try{document.title='PS4 7.00 - 14.05 GoldHEN Host by KAZANOVA';}catch(e){}</script>
+<script>try{document.title='PS4 7.00 - 14.04 GoldHEN Host by KAZANOVA';}catch(e){}</script>
 <div class="wrap">
-  <div class="kz-brand-title">PS4 7.00 - 14.05 GoldHEN Host by KAZANOVA</div>
+  <div class="kz-brand-title">PS4 7.00 - 14.04 GoldHEN Host by KAZANOVA</div>
 
   <div class="ver-pill" id="appVer">9.00-14.04</div>
 
@@ -1159,15 +1159,49 @@ window.jailbreakSuccess = function () {
 #kz-status{top:45%;font-size:30px}
 </style>
 <div id="kz-cover"></div>
-<div id="kz-title">PS4 7.00 - 14.05 GoldHEN Host by KAZANOVA</div>
+<div id="kz-title">PS4 7.00 - 14.04 GoldHEN Host by KAZANOVA</div>
 <div id="kz-status">جاري تحميل الجولد هين... استنى شوية</div>
-<script>
-window.addEventListener('load',function(){setTimeout(function(){var b=document.getElementById('b')||document.getElementById('run');if(b&&!b.disabled)b.click();},800);});
-setInterval(function(){var t='';['msg','status','state','log'].forEach(function(i){var e=document.getElementById(i);if(e&&e.textContent)t+=e.textContent+' ';});
-var st=document.getElementById('kz-status');
-if(/تم إطلاق الجولد هين/.test(t))st.textContent='تم تفعيل الجولد هين بنجاح ✔';
-else if(/fail|JS-ERR/i.test(t))st.textContent='فشل تفعيل الجولد هين - أعد تشغيل الجهاز وحاول من جديد';
-},1000);
+<script id="kz-1404-overlay-controller">
+(function(){
+  function setStatus(text){
+    var el=document.getElementById('kz-status');
+    if(el) el.textContent=text;
+  }
+  function syncStatus(){
+    var bodyClass=' '+String(document.body.className||'')+' ';
+    var fail=document.getElementById('failMsg');
+    var failVisible=fail && (fail.style.display==='block' || fail.offsetWidth>0 || fail.offsetHeight>0);
+    if(window.__fbDoneOnce || bodyClass.indexOf(' done ')!==-1){
+      setStatus('تم تفعيل GoldHEN بنجاح ✔');
+      return;
+    }
+    if(bodyClass.indexOf(' fail ')!==-1 || failVisible){
+      setStatus('فشل التفعيل - حدّث الصفحة وحاول مرة أخرى');
+      return;
+    }
+    if(bodyClass.indexOf(' running ')!==-1){
+      setStatus('جاري تفعيل GoldHEN... لا تغلق الصفحة');
+      return;
+    }
+    setStatus('جاري تحميل الهوست...');
+  }
+  function autoStart(){
+    // Use the original 14.04 page's own run button and startOnce handler.
+    var button=document.getElementById('run');
+    if(button && !button.disabled && !window.__fbDoneOnce){
+      button.click();
+    }
+    syncStatus();
+  }
+  if(document.readyState==='complete') setTimeout(autoStart,800);
+  else window.addEventListener('load',function(){setTimeout(autoStart,800);},{once:true});
+  syncStatus();
+  if(window.MutationObserver){
+    var observer=new MutationObserver(syncStatus);
+    observer.observe(document.body,{attributes:true,attributeFilter:['class'],subtree:true,childList:true,characterData:true});
+  }
+  setInterval(syncStatus,700);
+})();
 </script>
 \n<style id="kz-fw-label-style">
 .kz-fw-detected{display:block;box-sizing:border-box;width:max-content;max-width:94%;margin:10px auto 14px;padding:9px 16px;border:1px solid rgba(255,255,255,.24);border-radius:12px;background:rgba(0,0,0,.58);color:#fff;font:700 17px/1.4 Arial,sans-serif;text-align:center;direction:rtl;box-shadow:0 4px 18px rgba(0,0,0,.22);}
