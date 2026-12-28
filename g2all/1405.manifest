@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# rev 2026-12-28 arabic3
+# rev 2026-12-28 cache-path-fix-1
 
 CACHE:
 ../img.jpg
@@ -7,8 +7,8 @@ CACHE:
 1405/f.ttf
 1405/index.html
 1405/rpc_worker.js
-cache1405.html
 goldhen_2.4b19.2.bin
+cache1405.html
 index.html
 
 ./
