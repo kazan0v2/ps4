@@ -1,10 +1,12 @@
 CACHE MANIFEST
-# rev 2026-12-27 arabic
+# rev 2026-12-28 arabic3
 
 index.html
 f.ttf
 ../goldhen_2.4b19.2.bin
 rpc_worker.js
+
+../../img.jpg
 
 NETWORK:
 *
