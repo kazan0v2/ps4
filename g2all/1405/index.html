@@ -2297,6 +2297,47 @@ if(/تم إطلاق الجولد هين/.test(t))st.textContent='تم تفعيل
 else if(/fail|JS-ERR/i.test(t))st.textContent='فشل تفعيل الجولد هين - أعد تشغيل الجهاز وحاول من جديد';
 },1000);
 </script>
+\n<style id="kz-fw-label-style">
+.kz-fw-detected{display:block;box-sizing:border-box;width:max-content;max-width:94%;margin:10px auto 14px;padding:9px 16px;border:1px solid rgba(255,255,255,.24);border-radius:12px;background:rgba(0,0,0,.58);color:#fff;font:700 17px/1.4 Arial,sans-serif;text-align:center;direction:rtl;box-shadow:0 4px 18px rgba(0,0,0,.22);}
+.kz-fw-detected .kz-fw-number{color:#ffe36a;direction:ltr;unicode-bidi:isolate;display:inline-block;margin-inline-start:4px;}
+</style>
+<script id="kz-fw-detected-script">
+(function(){
+  function readFirmware(){
+    var ua = (navigator && navigator.userAgent) ? navigator.userAgent : '';
+    var m = /PlayStation\s*4(?:[\/\s]+)([0-9]+)\.([0-9A-Fa-f]+)/i.exec(ua);
+    if (!m) return null;
+    var minor = m[2];
+    // PS4 user-agent firmware minor values may be represented in hexadecimal.
+    // Preserve the reported digits while normalizing a one-digit value to two digits.
+    if (minor.length === 1) minor = '0' + minor;
+    return m[1] + '.' + minor.toUpperCase();
+  }
+  function showFirmware(){
+    if (document.getElementById('kz-fw-detected')) return;
+    var label = document.createElement('div');
+    label.id = 'kz-fw-detected';
+    label.className = 'kz-fw-detected';
+    var fw = readFirmware();
+    label.appendChild(document.createTextNode('جهازك سوفت '));
+    var number = document.createElement('span');
+    number.className = 'kz-fw-number';
+    number.textContent = fw || 'غير معروف';
+    label.appendChild(number);
+    if (!fw) label.title = 'لم يتمكن المتصفح من قراءة إصدار النظام من بياناته.';
+    var anchor = document.querySelector('.ver-pill, .kz-brand-title, .wrap');
+    if (anchor && anchor.parentNode) {
+      if (anchor.classList && anchor.classList.contains('wrap')) anchor.insertBefore(label, anchor.firstChild);
+      else anchor.parentNode.insertBefore(label, anchor.nextSibling);
+    } else {
+      document.body.insertBefore(label, document.body.firstChild);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showFirmware, {once:true});
+  else showFirmware();
+})();
+</script>
+
 </body>
 </html>
 
